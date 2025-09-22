@@ -7,7 +7,7 @@ class StripeAPI:
     def charge(self, amount_cents: int) -> dict:
         # In the real SDK this would hit Stripe's servers.
         # Here we just return a dict payload similar to what a real API might return.
-        return {"ok": True, "amount_cents": amount_cents, "merchant_id": self.merchant_id}
+        return {"success": True, "amount_cents": amount_cents, "merchant_id": self.merchant_id}
 
 class PayPalClient:
     """Another 3rd-party SDK with a different interface."""

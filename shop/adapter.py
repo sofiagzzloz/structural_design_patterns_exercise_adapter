@@ -13,8 +13,14 @@ class StripeAdapter(PaymentProcessor):
         self.client = client
 
     def pay(self, amount: float) -> str:
-        # TODO:
-        raise NotImplementedError
+        # TODO:  
+        if amount <= 0:
+            return "payment failed"
+        amount_cents = int(amount * 100)
+        payload = self.client.charge(amount_cents)
+        merchant_id = payload.get("merchant_id", "unknown")
+        return f"paid {amount:.2f} EUR via Stripe ({merchant_id})"
+
 
 class PayPalAdapter(PaymentProcessor):
     """Adapt PayPalClient(make_payment total: float) -> (bool, total) to PaymentProcessor interface."""
@@ -23,7 +29,7 @@ class PayPalAdapter(PaymentProcessor):
 
     def pay(self, amount: float) -> str:
         # TODO:
-        # - Call self.client.make_payment(amount)
-        # - Validate the success flag
-        # - Return: "paid 12.34 EUR via PayPal (merchant@example.com)"
-        raise NotImplementedError
+        success, total = self.client.make_payment(amount)
+        if not success:
+            return "payment failed"
+        return f"paid {total:.2f} EUR via PayPal ({self.client.account_email})"
